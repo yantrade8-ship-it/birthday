@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Day For You ♡</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Georgia',serif;
+  background:#fff0f5;color:#814c61;
+  text-align:center;overflow-x:hidden;
+}
+section{padding:75px 20px;min-height:75vh}
+h1{font-size:clamp(32px,7vw,58px);margin:20px 0}
+h2{font-size:32px;margin-bottom:25px}
+p{line-height:1.9}
+button{
+  background:#e88aaa;color:white;border:0;
+  padding:14px 28px;border-radius:30px;
+  cursor:pointer;font-size:16px;margin:15px;
+  box-shadow:0 5px 15px #e88aaa55;
+}
+button:hover{transform:scale(1.05)}
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  background:linear-gradient(145deg,#ffe1ec,#fff5f8,#fbd1e1);
+}
+.hero p{font-size:18px}
+.heart{font-size:55px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+.card{
+  background:#fffafa;max-width:650px;margin:25px auto;
+  padding:35px;border-radius:25px;
+  box-shadow:0 8px 30px #d88ca333;
+}
+.photos{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:15px;max-width:650px;margin:auto;
+}
+.photos img{
+  width:100%;height:220px;object-fit:cover;
+  border-radius:18px;border:5px solid white;
+}
+.letter{white-space:pre-line;text-align:left}
+.cake{font-size:100px;cursor:pointer}
+footer{padding:35px;background:#f9cddd}
+input[type=file]{max-width:90%;margin:10px}
+video{width:100%;border-radius:20px}
+#surprise{display:none}
+#music{position:fixed;right:12px;bottom:12px;z-index:5}
+.confetti{position:fixed;top:-20px;animation:fall 4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<button id="music" onclick="toggleMusic()">♫ Play Music</button>
+<audio id="song" loop src="music.mp3"></audio>
+
+<section class="hero">
+  <div class="heart">💗</div>
+  <p>A little surprise made with love...</p>
+  <h1>Happy Birthday,<br>My Favorite Girl!</h1>
+  <p>November 30, 2026</p>
+  <button onclick="openSurprise()">Open Your Surprise ♡</button>
+</section>
+
+<div id="surprise">
+
+<section>
+  <div class="heart">🎀</div>
+  <h1>Happy Birthday!</h1>
+  <p>Today is all about you, sweetheart.</p>
+  <p>I'm so lucky to have you in my life. ♡</p>
+  <div class="card">
+    <h2>To My Favorite Person 🌷</h2>
+    <p>Semoga hari ini dipenuhi kebahagiaan,
+    tawa, cinta, dan semua hal indah yang kamu impikan.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Our Little Memories 📸</h2>
+  <p>Every picture has a story, and every story has you.</p>
+  <div class="photos">
+    <img src="foto1.jpg" alt="Kenangan 1">
+    <img src="foto2.jpg" alt="Kenangan 2">
+    <img src="foto3.jpg" alt="Kenangan 3">
+    <img src="foto4.jpg" alt="Kenangan 4">
+  </div>
+</section>
+
+<section>
+  <h2>A Letter For You 💌</h2>
+  <div class="card letter">
+Hai, sayangku! ❤️
+
+Happy birthday, my favorite girl!
+
+Aku cuma mau bilang terima kasih
+karena sudah hadir di hidup aku.
+
+Terima kasih sudah menjadi bagian
+dari hari-hari aku, sudah memberikan
+senyum, cerita, dan kebahagiaan.
+
+Di hari spesial kamu ini, aku berharap
+semua impian kamu bisa tercapai.
+Semoga kamu selalu sehat, bahagia,
+dan dikelilingi orang-orang yang sayang
+sama kamu.
+
+Aku mungkin nggak selalu sempurna,
+tapi aku akan selalu berusaha
+memberikan yang terbaik buat kamu.
+
+Semoga kita punya lebih banyak
+kenangan indah bersama.
+
+I love you, always. ♡
+
+With love,
+Your favorite person 💗
+  </div>
+</section>
+
+<section>
+  <h2>Our Little Movie 🎬</h2>
+  <p>A little collection of moments with you.</p>
+  <div class="card">
+    <video controls playsinline poster="foto1.jpg">
+      <source src="kenangan.mp4" type="video/mp4">
+      Browser kamu tidak mendukung video.
+    </video>
+  </div>
+</section>
+
+<section>
+  <h2>Make A Wish! 🎂</h2>
+  <p>Close your eyes, make a wish, and blow the candles!</p>
+  <div class="card">
+    <div class="cake" onclick="blowCandles()">🎂</div>
+    <p id="cakeText">Tap the cake to blow the candles!</p>
+    <button onclick="blowCandles()">Blow the candles 🕯️</button>
+  </div>
+</section>
+
+<section>
+  <div class="heart">💗</div>
+  <h1>One Last Thing...</h1>
+  <div class="card">
+    <h2>You are my favorite story.</h2>
+    <p>And I hope our story never ends.</p>
+    <p style="font-size:28px;margin-top:20px">I LOVE YOU ♡</p>
+  </div>
+  <p>Made with endless love, just for you.</p>
+</section>
+
+</div>
+
+<footer>
+  <p>♡ A little website, with a whole lot of love ♡</p>
+</footer>
+
+<script>
+let playing=false;
+function toggleMusic(){
+  const audio=document.getElementById('song');
+  if(playing){
+    audio.pause();
+    document.getElementById('music').innerText='♫ Play Music';
+  }else{
+    audio.play();
+    document.getElementById('music').innerText='♫ Pause Music';
+  }
+  playing=!playing;
+}
+
+function openSurprise(){
+  document.getElementById('surprise').style.display='block';
+  document.getElementById('surprise').scrollIntoView({behavior:'smooth'});
+  confetti();
+}
+
+function blowCandles(){
+  document.querySelector('.cake').innerText='🎂';
+  document.getElementById('cakeText').innerText=
+  'Your wish is on its way! ✨ Never stop dreaming, sweetheart! 💗';
+  confetti();
+}
+
+function confetti(){
+  const colors=['💗','💕','🌸','✨','🎀'];
+  for(let i=0;i<35;i++){
+    const el=document.createElement('div');
+    el.className='confetti';
+    el.innerText=colors[Math.floor(Math.random()*colors.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDelay=Math.random()*2+'s';
+    el.style.fontSize=(15+Math.random()*20)+'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+  }
+}
+</script>
+</body>
+</html>
+S
